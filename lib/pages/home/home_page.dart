@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'main_prompt.dart';
-import '../../app_theme.dart';
+import 'package:what_do_you_want/app_theme.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
