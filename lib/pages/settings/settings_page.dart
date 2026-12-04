@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import '../main_prompt.dart';
-import '../app_theme.dart';
+import '../home/main_prompt.dart';
+import '../../app_theme.dart';
 
-class HomePage extends StatelessWidget {
-  const HomePage({super.key});
+class SettingsPage extends StatelessWidget {
+  const SettingsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -13,7 +13,7 @@ class HomePage extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const Text(
-            'What do you want?',
+            'Settings',
             style: TextStyle(
               color: AppColors.text,
               fontSize: 24,

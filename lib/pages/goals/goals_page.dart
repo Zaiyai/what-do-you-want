@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import '../main_prompt.dart';
-import '../app_theme.dart';
+import '../home/main_prompt.dart';
+import '../../app_theme.dart';
 
-class ListPage extends StatelessWidget {
-  const ListPage({super.key});
+class GoalsPage extends StatelessWidget {
+  const GoalsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -13,7 +13,7 @@ class ListPage extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const Text(
-            'List',
+            'Goals',
             style: TextStyle(
               color: AppColors.text,
               fontSize: 24,

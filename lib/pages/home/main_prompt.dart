@@ -1,4 +1,4 @@
-import 'app_theme.dart';
+import '../../app_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 class MainPrompt extends StatelessWidget {

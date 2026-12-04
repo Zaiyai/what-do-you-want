@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'app_theme.dart';
 import 'sidebar.dart';
-import 'pages/home_page.dart';
-import 'pages/goals_page.dart';
-import 'pages/list_page.dart';
-import 'pages/stats_page.dart';
-import 'pages/settings_page.dart';
+import 'pages/home/home_page.dart';
+import 'pages/goals/goals_page.dart';
+import 'pages/list/list_page.dart';
+import 'pages/stats/stats_page.dart';
+import 'pages/settings/settings_page.dart';
 
 void main() {
   runApp(const MyApp());
