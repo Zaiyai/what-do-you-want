@@ -1,7 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'app_theme.dart';
 import 'sidebar.dart';
-import 'main_prompt.dart';
+import 'pages/home_page.dart';
+import 'pages/goals_page.dart';
+import 'pages/list_page.dart';
+import 'pages/stats_page.dart';
+import 'pages/settings_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -56,23 +60,15 @@ class _MyHomePageState extends State<MyHomePage> {
             onToggle: toggleSidebar,
           ),
           Expanded(
-            child: Center(
-              child: Column(
-                spacing: 20,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Text(
-                    'What do you want?',
-                    style: TextStyle(
-                      color: AppColors.text,
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const MainPrompt(),
-                ],
-              ),
-            ),
+            child: 
+            switch (selectedIndex) {
+              0 => const HomePage(),
+              1 => const ListPage(),
+              2 => const GoalsPage(),
+              3 => const StatsPage(),
+              4 => const SettingsPage(),
+              _ => const HomePage(),
+            },
           ),
         ],
       ),

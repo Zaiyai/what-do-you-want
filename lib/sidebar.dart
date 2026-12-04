@@ -60,6 +60,7 @@ class Sidebar extends StatelessWidget {
             ),
           ),
 
+          // HOME
           SidebarItem(
             isExpanded: isExpanded,
             icon: Icons.home,
@@ -68,14 +69,28 @@ class Sidebar extends StatelessWidget {
             tooltip: !isExpanded ? 'Home' : '',
             onTap: () => onItemSelected(0),
           ),
+
+          /// LIST
           SidebarItem(
             isExpanded: isExpanded,
-            icon: Icons.calendar_month,
-            title: isExpanded ? 'History' : '',
+            icon: Icons.list_alt,
+            title: isExpanded ? 'List' : '',
             selected: selectedIndex == 1,
-            tooltip: !isExpanded ? 'History' : '',
+            tooltip: !isExpanded ? 'List' : '',
             onTap: () => onItemSelected(1),
           ),
+
+          // GOALS
+          SidebarItem(
+            isExpanded: isExpanded,
+            icon: Icons.flag,
+            title: isExpanded ? 'Goals' : '',
+            selected: selectedIndex == 3,
+            tooltip: !isExpanded ? 'Goals' : '',
+            onTap: () => onItemSelected(3),
+          ),
+
+          // STATISTICS
           SidebarItem(
             isExpanded: isExpanded,
             icon: Icons.bar_chart,
@@ -85,13 +100,15 @@ class Sidebar extends StatelessWidget {
             onTap: () => onItemSelected(2),
           ),
           const Spacer(),
+
+          // SETTINGS
           SidebarItem(
             isExpanded: isExpanded,
             icon: Icons.settings,
             title: isExpanded ? 'Settings' : '',
-            selected: selectedIndex == 3,
+            selected: selectedIndex == 4,
             tooltip: !isExpanded ? 'Settings' : '',
-            onTap: () => onItemSelected(3),
+            onTap: () => onItemSelected(4),
           ),
         ],
       ),
