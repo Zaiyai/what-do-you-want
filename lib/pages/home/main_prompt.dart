@@ -42,6 +42,12 @@ class _MainPromptState extends State<MainPrompt> {
     await DatabaseHelper.instance.insertGoal(goal);
   }
 
+  void handleSubmission() {
+    addGoal();
+    _descController.clear();
+    FocusScope.of(context).unfocus();
+  }
+
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -72,6 +78,8 @@ class _MainPromptState extends State<MainPrompt> {
                 Expanded(
                   child: TextField(
                     controller: _descController,
+                    textInputAction: TextInputAction.done,
+                    onSubmitted: (_) => handleSubmission(),
                     keyboardType: TextInputType.multiline,
                     maxLines: null,
                     style: const TextStyle(
@@ -90,7 +98,7 @@ class _MainPromptState extends State<MainPrompt> {
                 ),
 
               ElevatedButton(
-                onPressed: addGoal,
+                onPressed: handleSubmission,
                 style: ElevatedButton.styleFrom(
                   enabledMouseCursor: SystemMouseCursors.click,
                   shape: const CircleBorder(),
