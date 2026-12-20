@@ -1,8 +1,26 @@
 import 'package:material_ui/material_ui.dart';
 import 'goal_card.dart';
 import 'month_text.dart';
-class ListPage extends StatelessWidget {
+import 'package:what_do_you_want/database/database_helper.dart';
+import 'package:what_do_you_want/models/goal.dart';
+
+class ListPage extends StatefulWidget {
   const ListPage({super.key});
+  @override
+  State<ListPage> createState() => ListPageState();
+}
+class ListPageState extends State<ListPage> {
+  List<Goal> goals = [];
+  
+  @override
+  void initState() {
+    super.initState();
+    getGoals();
+  }
+
+  Future<void> getGoals() async {
+    goals = await DatabaseHelper.instance.goals(); 
+  }
 
   @override
   Widget build(BuildContext context) {
