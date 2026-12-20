@@ -25,8 +25,8 @@ class DatabaseHelper {
             'id TEXT PRIMARY KEY,' 
             'title TEXT,'
             'description TEXT,'
-            'created_at DATETIME NOT NULL,'
-            'updated_at DATETIME NOT NULL)',
+            'created_at INTEGER NOT NULL,'
+            'updated_at INTEGER NOT NULL)',
         );
       },
 
@@ -49,7 +49,7 @@ class DatabaseHelper {
     final List<Map<String, Object?>> goalMaps = await db.query('goals');
 
     return [
-      for (final {'id': id as String, 'title': title as String, 'description': description as String, 'created_at': createdAt as DateTime, 'updated_at': updatedAt as DateTime }
+      for (final {'id': id as String, 'title': title as String, 'description': description as String, 'created_at': createdAt as int, 'updated_at': updatedAt as int }
           in goalMaps)
         Goal(
           id: id, 

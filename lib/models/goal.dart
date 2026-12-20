@@ -2,8 +2,8 @@ class Goal {
   final String id;
   final String title;
   final String description;
-  final DateTime createdAt;
-  final DateTime updatedAt;
+  final int createdAt;
+  final int updatedAt;
 
   const Goal({
     required this.id,

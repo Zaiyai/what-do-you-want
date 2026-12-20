@@ -27,12 +27,13 @@ class _MainPromptState extends State<MainPrompt> {
   String randomId = uuid.v4();
 
   Goal getGoal() {
+
     return Goal(
       id: randomId,
       title: "Goal 1", // TODO: ADD AI TO AUTOMATICALLY CONFIGURE THIS
       description: _descController.text,
-      createdAt: DateTime.now(),
-      updatedAt: DateTime.now(),
+      createdAt: DateTime.now().millisecondsSinceEpoch,
+      updatedAt: DateTime.now().millisecondsSinceEpoch
     );
   }
 
