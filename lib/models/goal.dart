@@ -1,7 +1,7 @@
 class Goal {
-  final int id;
+  final String id;
   final String title;
-  final int description;
+  final String description;
   final DateTime createdAt;
   final DateTime updatedAt;
 
@@ -26,7 +26,7 @@ class Goal {
   @override
   String toString() {
     return 
-    'Dog{'
+    'Goal{'
       'id: $id,'
       'title: $title,'
       'description: $description,'
