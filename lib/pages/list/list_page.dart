@@ -3,6 +3,7 @@ import 'goal_card.dart';
 import 'month_text.dart';
 import 'package:what_do_you_want/database/database_helper.dart';
 import 'package:what_do_you_want/models/goal.dart';
+import 'package:intl/intl.dart';
 
 class ListPage extends StatefulWidget {
   const ListPage({super.key});
@@ -19,7 +20,13 @@ class ListPageState extends State<ListPage> {
   }
 
   Future<void> getGoals() async {
-    goals = await DatabaseHelper.instance.goals(); 
+    final fetchedGoals = await DatabaseHelper.instance.goals();
+
+    if (!mounted) return;
+
+    setState(() { 
+      goals = fetchedGoals;
+    });
   }
 
   @override
@@ -36,10 +43,21 @@ class ListPageState extends State<ListPage> {
               children: [ MonthText(month: 'December 2026',), 
             ]),
           ),
-          const GoalCard(title: 'Be with this girl', date: '2023-10-01', description: 'Description for the first goal.', status: 'In Progress'),
-          const GoalCard(title: 'Goal 2', date: '2023-10-02', description: 'Description for the second goal.', status: 'Completed'),
-          const GoalCard(title: 'Goal 3', date: '2023-10-03', description: 'Description for the third goal.', status: 'Not Started'),
-          const GoalCard(title: 'Goal 4', date: '2023-10-04', description: 'Description for the fourth goal.', status: 'In Progress'),
+          ListView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: goals.length,
+            itemBuilder: (context, index) {
+              final goal = goals[index];
+
+              return GoalCard(
+                title: goal.title,
+                date: DateFormat('MM-dd-yyyy').format(DateTime.fromMillisecondsSinceEpoch(goal.createdAt)),
+                description: goal.description,
+                status: 'In Progress',
+              );
+            },
+          )
         ],
       )
     );
