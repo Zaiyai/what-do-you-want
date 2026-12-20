@@ -1,8 +1,45 @@
 import '../../app_theme.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:what_do_you_want/database/database_helper.dart';
+import 'package:what_do_you_want/models/goal.dart';
+import 'package:uuid/uuid.dart';
 
-class MainPrompt extends StatelessWidget {
+const uuid = Uuid();
+
+// Generates a random v4 UUID (e.g., '110ec58a-a0f2-4ac4-8393-c866d813b8d1')
+
+class MainPrompt extends StatefulWidget {
   const MainPrompt({super.key});
+
+  @override
+  State<MainPrompt> createState() => _MainPromptState();
+}
+
+class _MainPromptState extends State<MainPrompt> {
+  final TextEditingController _descController = TextEditingController();
+
+  @override
+  void dispose() {
+    _descController.dispose();
+    super.dispose();
+  }
+
+  String randomId = uuid.v4();
+
+  Goal getGoal() {
+    return Goal(
+      id: randomId,
+      title: "Goal 1", // TODO: ADD AI TO AUTOMATICALLY CONFIGURE THIS
+      description: _descController.text,
+      createdAt: DateTime.now(),
+      updatedAt: DateTime.now(),
+    );
+  }
+
+  Future<void> addGoal() async {
+    Goal goal = getGoal();
+    await DatabaseHelper.instance.insertGoal(goal);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -33,6 +70,7 @@ class MainPrompt extends StatelessWidget {
               children: [
                 Expanded(
                   child: TextField(
+                    controller: _descController,
                     keyboardType: TextInputType.multiline,
                     maxLines: null,
                     style: const TextStyle(
@@ -51,9 +89,7 @@ class MainPrompt extends StatelessWidget {
                 ),
 
               ElevatedButton(
-                onPressed: () {
-                  // Handle button press
-                },
+                onPressed: addGoal,
                 style: ElevatedButton.styleFrom(
                   enabledMouseCursor: SystemMouseCursors.click,
                   shape: const CircleBorder(),
