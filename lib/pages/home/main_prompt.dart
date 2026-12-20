@@ -42,10 +42,29 @@ class _MainPromptState extends State<MainPrompt> {
     await DatabaseHelper.instance.insertGoal(goal);
   }
 
-  void handleSubmission() {
+  Future<void> handleSubmission() async {
+    await _handleSend();
     addGoal();
+    
     _descController.clear();
-    FocusScope.of(context).unfocus();
+    if (mounted) {
+      FocusScope.of(context).unfocus();
+    }
+  }
+
+  bool _isSending = false;
+
+  Future<void> _handleSend() async {
+    setState(() => _isSending = true);
+
+    try {
+      // TODO: Replace with actual network/database call (e.g., Supabase)
+      await Future.delayed(const Duration(milliseconds: 750));
+    } finally {
+      if (mounted) {
+        setState(() => _isSending = false);
+      }
+    }
   }
 
   @override
@@ -97,19 +116,37 @@ class _MainPromptState extends State<MainPrompt> {
                   ),
                 ),
 
-              ElevatedButton(
-                onPressed: handleSubmission,
-                style: ElevatedButton.styleFrom(
-                  enabledMouseCursor: SystemMouseCursors.click,
-                  shape: const CircleBorder(),
-                  padding: const EdgeInsets.all(12),
-                ),
-                child: const Icon(Icons.arrow_forward),
-              ),
+              SendButton(onPressed: handleSubmission, isSending: _isSending)
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+class SendButton extends StatefulWidget {
+  final VoidCallback onPressed;
+  final bool isSending;
+  const SendButton({ super.key, required this.onPressed, required this.isSending });
+
+  @override
+  State<SendButton> createState() => _SendButtonState();
+}
+
+class _SendButtonState extends State<SendButton> {
+  @override
+  Widget build(BuildContext context) {
+    return ElevatedButton(
+      onPressed: widget.onPressed,
+      style: ElevatedButton.styleFrom(
+        enabledMouseCursor: SystemMouseCursors.click,
+        shape: const CircleBorder(),
+        padding: const EdgeInsets.all(12),
+      ),
+      child: widget.isSending ? 
+        CircularProgressIndicator(color: Colors.white, strokeWidth: 1.0,) :
+        Icon(Icons.arrow_forward),
     );
   }
 }
