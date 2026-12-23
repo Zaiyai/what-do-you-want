@@ -32,6 +32,7 @@ class _MainPromptState extends State<MainPrompt> {
       id: randomId,
       title: "Goal 1", // TODO: ADD AI TO AUTOMATICALLY CONFIGURE THIS
       description: _descController.text,
+      status: "in_progress",
       createdAt: DateTime.now().millisecondsSinceEpoch,
       updatedAt: DateTime.now().millisecondsSinceEpoch
     );

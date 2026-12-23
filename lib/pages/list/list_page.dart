@@ -54,7 +54,7 @@ class ListPageState extends State<ListPage> {
                 title: goal.title,
                 date: DateFormat('MM-dd-yyyy').format(DateTime.fromMillisecondsSinceEpoch(goal.createdAt)),
                 description: goal.description,
-                status: 'In Progress',
+                status: goal.status,
               );
             },
           )

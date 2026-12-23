@@ -2,6 +2,7 @@ class Goal {
   final String id;
   final String title;
   final String description;
+  final String status;
   final int createdAt;
   final int updatedAt;
 
@@ -9,6 +10,7 @@ class Goal {
     required this.id,
     required this.title,
     required this.description,
+    required this.status,
     required this.createdAt,
     required this.updatedAt
   });
@@ -18,6 +20,7 @@ class Goal {
       'id': id, 
       'title': title, 
       'description': description,
+      'status': status,
       'created_at': createdAt,
       'updated_at': updatedAt
     };
@@ -30,6 +33,7 @@ class Goal {
       'id: $id,'
       'title: $title,'
       'description: $description,'
+      'status: $status,'
       'created_at: $createdAt,'
       'updated_at: $updatedAt}';
   }
